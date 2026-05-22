@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clase 9 · Tecnologías habilitadoras</title>
+<style>
+    :root{
+      --fondo:#eef2f6;
+      --blanco:#ffffff;
+      --texto:#1f2a37;
+      --texto-suave:#5b6676;
+      --borde:#d8e0e8;
+      --acento:#14a3dc;
+      --acento-oscuro:#0f7ea9;
+      --unidad:#00a651;
+      --unidad-suave:#eef8f1;
+      --amarillo:#fff2a8;
+      --oscuro:#0f2535;
+      --sombra:0 14px 40px rgba(15,35,55,.10);
+      --radio-xl:28px;
+    }
+
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at top left, rgba(20,163,220,.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(0,166,81,.08), transparent 22%),
+        var(--fondo);
+      font-family:"Aptos","Segoe UI",Arial,sans-serif;
+      color:var(--texto);
+    }
+
+    .clase-wrap{
+      width:min(1360px, calc(100% - 28px));
+      margin:16px auto 28px;
+      background:var(--blanco);
+      border-radius:32px;
+      overflow:hidden;
+      box-shadow:var(--sombra);
+      border:1px solid #e6edf3;
+    }
+
+    .hero{
+      position:relative;
+      min-height:420px;
+      padding:34px;
+      display:flex;
+      align-items:flex-end;
+      background:
+        linear-gradient(125deg, rgba(8,26,38,.82), rgba(20,163,220,.52)),
+        url('https://www.macronline.cl/wp-content/uploads/2020/01/industria4.0-macronline.jpg') center/cover no-repeat;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:auto 0 0 0;
+      height:120px;
+      background:linear-gradient(to top, rgba(10,22,31,.28), transparent);
+      pointer-events:none;
+    }
+
+    .hero-panel{
+      position:relative;
+      z-index:1;
+      max-width:980px;
+      padding:24px 26px;
+      border-radius:24px;
+      color:#fff;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.24);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      box-shadow:0 10px 30px rgba(0,0,0,.16);
+    }
+
+    .hero-kicker{
+      margin:0 0 10px;
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.7px;
+      font-weight:800;
+      opacity:.95;
+    }
+
+    .hero h1{
+      margin:0;
+      font-size:clamp(34px, 5vw, 60px);
+      line-height:1.02;
+      letter-spacing:-1.3px;
+      font-weight:900;
+    }
+
+    .hero-sub{
+      margin:12px 0 0;
+      max-width:860px;
+      font-size:18px;
+      line-height:1.68;
+      color:#edf8ff;
+    }
+
+    .hero-authors{
+      margin:8px 0 0;
+      font-size:13px;
+      line-height:1.5;
+      color:#d9eef8;
+      letter-spacing:.2px;
+    }
+
+    .hero-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .hero-meta span{
+      display:inline-flex;
+      align-items:center;
+      padding:10px 15px;
+      border-radius:999px;
+      background:rgba(255,255,255,.92);
+      color:#173042;
+      font-size:12px;
+      font-weight:800;
+      box-shadow:0 3px 10px rgba(0,0,0,.10);
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns:290px 1fr;
+      gap:22px;
+      padding:24px;
+      align-items:start;
+    }
+
+    .menu{
+      position:sticky;
+      top:16px;
+      background:linear-gradient(180deg,#f8fbfd,#f1f5f9);
+      border:1px solid var(--borde);
+      border-radius:24px;
+      padding:18px;
+    }
+
+    .menu h3{
+      margin:0 0 14px;
+      font-size:14px;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      color:#3b4b5c;
+    }
+
+    .menu ul{list-style:none;padding:0;margin:0;}
+
+    .menu li{
+      margin-bottom:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      background:#fff;
+      border:1px solid #e3e8ee;
+      color:#314254;
+      font-size:14px;
+      line-height:1.35;
+      cursor:pointer;
+      transition:all .2s ease;
+      font-weight:700;
+    }
+
+    .menu li:hover{transform:translateX(2px);border-color:#c8dcea;background:#fafeff;}
+    .menu li.active{background:var(--acento);color:#fff;border-color:var(--acento);}
+
+    .main{display:flex;flex-direction:column;gap:20px;}
+    .section{ display:none !important; }
+    .section.active{ display:block !important; }
+    .section.active.grid-2{ display:grid !important; }
+
+    .card{
+      background:#fff;
+      border:1px solid var(--borde);
+      border-radius:var(--radio-xl);
+      padding:26px;
+      overflow:hidden;
+    }
+
+    .card h2{
+      margin:0 0 16px;
+      font-size:31px;
+      line-height:1.08;
+      letter-spacing:-.7px;
+      color:var(--oscuro);
+    }
+
+    .card h3{margin:0 0 12px;font-size:22px;line-height:1.2;color:#16354a;}
+
+    .card p{
+      margin:0 0 15px;
+      font-size:16px;
+      line-height:1.78;
+      color:var(--texto-suave);
+      text-align:justify;
+    }
+
+    .lead{font-size:18px !important;color:#405769 !important;}
+
+    .destacado{
+      margin-top:18px;
+      padding:18px 20px;
+      border-left:6px solid var(--acento);
+      background:#eef7fb;
+      border-radius:16px;
+      color:#355645;
+      font-size:15px;
+      line-height:1.72;
+    }
+
+    .box{margin:24px 0;padding:18px 20px;background:#f7fbfd;border-left:4px solid #7bb9d4;border-radius:14px;}
+    .box.white{background:#fcfdfe;border:1px solid #e6eef2;border-left:none;}
+    .box-title{font-size:14px;font-weight:700;color:#3f6d84;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;}
+
+    .data-highlight{
+      margin:28px 0;
+      padding:22px 24px;
+      background:linear-gradient(135deg, #eef7fb 0%, #f7fbfd 100%);
+      border:1px solid #dbe7ee;
+      border-left:6px solid #7bb9d4;
+      border-radius:18px;
+      box-shadow:0 8px 18px rgba(0,0,0,.04);
+    }
+
+    .data-highlight p{margin:0;font-size:18px;line-height:1.8;color:#314550;}
+
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+    .chip{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:#f0f8fc;border:1px solid #cfeaf5;color:#16506b;font-size:13px;font-weight:800;}
+
+    .datos-clase{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;}
+    .dato{background:#f8fafc;border:1px solid var(--borde);border-radius:18px;padding:16px;}
+    .dato .et{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#708093;margin-bottom:8px;font-weight:800;}
+    .dato .va{font-size:18px;line-height:1.35;font-weight:800;color:#132a3c;}
+
+    .grid-2{display:grid;grid-template-columns:1.08fr .92fr;gap:20px;}
+    .acceso-box{background:linear-gradient(180deg,#f7fbfd,#eef7fb);border:1px solid #d7eaf3;border-radius:20px;padding:18px;}
+
+    .class-link-card,
+    .resource-card{
+      position:relative;
+      display:block;
+      min-height:290px;
+      border-radius:22px;
+      overflow:hidden;
+      text-decoration:none;
+      box-shadow:0 14px 28px rgba(15,35,55,.12);
+      transition:transform .22s ease, box-shadow .22s ease;
+    }
+
+    .class-link-card,
+    .resource-card{
+      background:
+        linear-gradient(rgba(11,34,48,.33), rgba(11,34,48,.48)),
+        url('https://www.macronline.cl/wp-content/uploads/2020/01/industria4.0-macronline.jpg') center/cover no-repeat;
+    }
+
+    .class-link-card:hover, .resource-card:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(15,35,55,.18);}
+
+    .link-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:26px;}
+    .link-icon{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 10px 24px rgba(0,0,0,.18);}
+    .link-overlay h4{margin:0;font-size:24px;line-height:1.2;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.20);}
+    .link-overlay p{margin:0;color:#eff8fe;max-width:390px;font-size:15px;line-height:1.65;text-align:center;}
+    .link-note{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid #d7eaf3;color:#16506b;font-size:13px;font-weight:800;}
+
+    .pdf-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;}
+    .pdf-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:999px;background:#ffffff;border:1px solid #d7eaf3;color:#16506b;font-size:13px;font-weight:800;text-decoration:none;box-shadow:0 4px 10px rgba(15,35,55,.06);transition:all .2s ease;}
+    .pdf-button:hover{background:#f0f8fc;border-color:#b9dceb;transform:translateY(-1px);}
+
+    .idea-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px;}
+    .idea{background:linear-gradient(180deg,#fffdf3,#fff);border:1px solid #f3e3a7;border-radius:18px;padding:18px;}
+    .idea h4{margin:0 0 10px;font-size:18px;color:#5a4700;}
+    .idea p{margin:0;font-size:15px;line-height:1.68;color:#6a6040;}
+
+    .figure{margin:22px 0;padding:16px;border:1px solid #e6eef2;border-radius:18px;background:#fbfdfe;}
+    .figure img{width:100%;border-radius:14px;display:block;border:1px solid #e1ebf0;}
+    .figure p{font-size:14px;line-height:1.65;margin:12px 0 0;color:#64748b;text-align:left;}
+
+    .bibliografia-lista p{ margin-bottom:10px; }
+    .bibliografia-lista ul{ margin:0; padding-left:22px; }
+    .bibliografia-lista li{ margin-bottom:10px; font-size:16px; line-height:1.72; color:var(--texto-suave); }
+    .card ul, .card ol{margin:0 0 16px 0;padding-left:22px;}
+    .card li{margin-bottom:8px;font-size:16px;line-height:1.72;color:var(--texto-suave);text-align:justify;}
+
+    @media (max-width:1180px){.layout{grid-template-columns:1fr;}.menu{position:relative; top:0;}.grid-2{grid-template-columns:1fr;}.datos-clase{grid-template-columns:1fr;}.idea-grid{grid-template-columns:1fr;}}
+    @media (max-width:720px){.clase-wrap{width:100%; margin:0; border-radius:0;}.hero{padding:18px; min-height:360px;}.hero-panel{padding:18px;}.layout{padding:16px;}.card{padding:18px; border-radius:22px;}.card h2{font-size:25px;}.hero-sub{font-size:16px;}.class-link-card,.resource-card{min-height:230px;}}
+  </style>
+</head>
+<body>
+<div class="clase-wrap">
+<header class="hero">
+<div class="hero-panel">
+<p class="hero-kicker">Clase 9 · Unidad III</p>
+<h1>Tecnologías habilitadoras</h1>
+<p class="hero-sub">Transformación digital e Internet de las cosas (IoT).</p>
+<p class="hero-authors">Sergio Paz y Linda Lopez, 2026</p>
+<div class="hero-meta">
+<span>Clase 9</span>
+<span>Unidad III</span>
+<span>Transformación digital</span>
+<span>Internet de las cosas</span>
+<span>Datos</span>
+<span>Industria 4.0</span>
+</div>
+</div>
+</header>
+
+<div class="layout">
+<aside class="menu">
+<h3>Bloque de inicio</h3>
+<ul>
+<li data-target="presentacion">Presentación</li>
+<li data-target="acceso">Acceso a la clase</li>
+<li data-target="ideas">Ideas centrales</li>
+<li data-target="transformacion">Transformación digital</li>
+<li data-target="tecnologias">Tecnologías habilitadoras</li>
+<li data-target="iot">Internet de las cosas</li>
+<li data-target="modelos">Modelos de negocio</li>
+<li data-target="planificacion">Planificación y trabajo</li>
+<li data-target="regulacion">Estado y regulación</li>
+<li data-target="preentregas">Preentregas</li>
+<li data-target="cierre">Cierre</li>
+<li data-target="bibliografia">Bibliografía</li>
+</ul>
+</aside>
+
+<main class="main">
+
+<section class="card section" id="presentacion">
+<h2>Presentación de la clase</h2>
+<p class="lead">La transformación digital supone un cambio estructural que atraviesa la cultura organizacional. Implica revisar los modos de producir, gestionar y tomar decisiones, más allá de la incorporación de herramientas o de la digitalización de tareas.</p>
+<p>En este proceso, tecnologías como la inteligencia artificial, blockchain y el Internet de las cosas forman parte de un ecosistema que redefine la competitividad y ubica al dato como un insumo estratégico.</p>
+<p>Luego de haber trabajado la economía digital, las plataformas, el valor de los datos, las FinTech y los debates geopolíticos asociados a estas transformaciones, en esta unidad nos centraremos en las tecnologías que habilitan nuevos modos de organización, producción y gestión.</p>
+<p>La transformación digital permite integrar esos recorridos previos y observar cómo las organizaciones incorporan tecnologías —como blockchain, inteligencia artificial e Internet de las cosas— para rediseñar procesos, generar valor y tomar decisiones en entornos cada vez más mediados por datos.</p>
+
+<div class="datos-clase">
+<div class="dato"><div class="et">Tema central</div><div class="va">Transformación digital</div></div>
+<div class="dato"><div class="et">Eje de análisis</div><div class="va">IoT, datos y gestión</div></div>
+<div class="dato"><div class="et">Bibliografía base</div><div class="va">Paz y Ferrera, 2025</div></div>
+</div>
+
+<div class="destacado">En esta clase vamos a trabajar sobre algunas de las tecnologías que hacen posible estos cambios, con especial atención al Internet de las cosas.</div>
+
+<div class="chips">
+<span class="chip">Transformación digital</span>
+<span class="chip">IoT</span>
+<span class="chip">Blockchain</span>
+<span class="chip">Inteligencia artificial</span>
+<span class="chip">Datos</span>
+</div>
+</section>
+
+<section class="grid-2 section" id="acceso">
+<section class="card acceso-box">
+<h3>Acceso a la clase</h3>
+<a aria-label="Abrir enlace de la clase 9" class="class-link-card" href="clase9.html" rel="noopener noreferrer" target="_blank">
+<div class="link-overlay">
+<div class="link-icon">↗</div>
+<h4>Ingresar al contenido de la clase</h4>
+<p>Accedé al recurso completo de la clase 9. Se abrirá en una nueva pestaña.</p>
+</div>
+</a>
+<div class="link-note">GitHub Pages · Clase 9</div>
+<div class="pdf-actions">
+<a class="pdf-button" href="clase9.html" rel="noopener noreferrer" target="_blank">Abrir clase 9</a>
+</div>
+</section>
+
+<section class="card acceso-box">
+<h3>Versión imprimible</h3>
+<a aria-label="Descargar PDF de la clase 9" class="resource-card" href="clase9.pdf" rel="noopener noreferrer" target="_blank">
+<div class="link-overlay">
+<div class="link-icon">↓</div>
+<h4>Descargar PDF de la clase</h4>
+<p>Accedé a la versión imprimible de la clase 9. Se abrirá en una nueva pestaña.</p>
+</div>
+</a>
+<div class="link-note">GitHub Pages · PDF</div>
+<div class="pdf-actions">
+<a class="pdf-button" href="clase9.pdf" rel="noopener noreferrer" target="_blank">Descargar versión imprimible en PDF</a>
+</div>
+</section>
+</section>
+
+<section class="card section" id="ideas">
+<h2>Ideas centrales de la clase</h2>
+<div class="idea-grid">
+<article class="idea">
+<h4>1. La transformación digital es organizacional</h4>
+<p>Implica revisar procesos, decisiones, relaciones con usuarios y formas de producir valor.</p>
+</article>
+<article class="idea">
+<h4>2. Las tecnologías habilitadoras no actúan solas</h4>
+<p>Su aporte depende de cómo se incorporan a las formas de trabajo y a las capacidades institucionales disponibles.</p>
+</article>
+<article class="idea">
+<h4>3. El IoT convierte procesos físicos en datos</h4>
+<p>Permite monitorear, automatizar, anticipar problemas y tomar decisiones con mayor precisión.</p>
+</article>
+<article class="idea">
+<h4>4. La regulación también forma parte del problema</h4>
+<p>La protección de datos, la seguridad de la información y la inclusión digital son dimensiones clave del proceso.</p>
+</article>
+</div>
+<div class="box">
+<div class="box-title">Idea articuladora</div>
+<p>La transformación digital no se reduce a incorporar tecnología: requiere planificación, capacidades, cultura organizacional y criterios éticos, sociales y regulatorios.</p>
+</div>
+</section>
+
+<section class="card section" id="transformacion">
+<h2>1. ¿Qué entendemos por transformación digital?</h2>
+<p>La transformación digital refiere a un proceso de cambio profundo en las organizaciones y en la sociedad, impulsado por la incorporación estratégica de tecnologías digitales. Va más allá del reemplazo de procedimientos analógicos por herramientas digitales: supone revisar las formas de producir, gestionar, comunicar, decidir y ofrecer servicios.</p>
+<p>En este sentido, una organización no se transforma digitalmente solo porque utiliza plataformas, aplicaciones o sistemas de gestión. La transformación ocurre cuando esas tecnologías modifican de manera significativa los procesos internos, las relaciones con los usuarios, los criterios de toma de decisiones y los modos de crear valor.</p>
+<p>Desde la perspectiva de Paz y Ferrera (2025), la transformación digital debe ser comprendida como un proceso planificado, integral y orientado a futuro. Esto implica identificar necesidades, reconocer capacidades disponibles, definir objetivos, implementar soluciones y evaluar sus resultados.</p>
+<div class="figure">
+<img src="https://www.macronline.cl/wp-content/uploads/2020/01/industria4.0-macronline.jpg" alt="De la industrialización a la Industria 4.0" />
+<p><strong>Figura 1. De la industrialización a la Industria 4.0.</strong> La imagen permite ubicar la transformación digital dentro de una serie de cambios tecnológicos que modificaron los modos de producción y organización. Si bien remite al campo industrial, resulta útil para comprender que este proceso no aparece como un hecho aislado, sino como parte de una reorganización más amplia de las tecnologías, los modelos de gestión y las formas de producir valor.</p>
+<p><strong>Nota:</strong> Imagen tomada de Macronline, <em>Utilización del Machine Learning en la industria 4.0</em>.</p>
+</div>
+</section>
+
+<section class="card section" id="tecnologias">
+<h2>2. Tecnologías habilitadoras: más allá de la herramienta</h2>
+<p>Las tecnologías habilitadoras son aquellas que permiten desarrollar nuevos procesos, servicios, productos o formas de organización. Su importancia reside en las posibilidades que abren para transformar prácticas existentes, más que en su funcionamiento técnico considerado de manera aislada.</p>
+<p>Entre las principales tecnologías habilitadoras pueden mencionarse:</p>
+<ul>
+<li><strong>Inteligencia artificial:</strong> permite automatizar tareas, analizar grandes volúmenes de información, identificar patrones y asistir procesos de toma de decisiones.</li>
+<li><strong>Blockchain:</strong> es una tecnología de registro distribuido que permite almacenar transacciones y datos de manera segura, transparente y difícil de modificar. Funciona como una cadena de bloques enlazados entre sí: cada bloque reúne un conjunto de operaciones y contiene una identificación única del bloque anterior, llamada hash. Esa vinculación genera una secuencia continua que resguarda la integridad de la información registrada.</li>
+<li><strong>Análisis de datos:</strong> facilita la interpretación de información relevante para mejorar procesos, anticipar tendencias y diseñar estrategias.</li>
+<li><strong>Automatización:</strong> permite optimizar tareas repetitivas, reducir tiempos operativos y reorganizar el trabajo humano.</li>
+<li><strong>Internet de las cosas:</strong> conecta objetos físicos a redes digitales, permitiendo recopilar, transmitir y procesar datos en tiempo real.</li>
+</ul>
+<div class="data-highlight">
+<p>El punto a destacar es que ninguna de estas tecnologías transforma una organización por sí misma. Para que formen parte de un proceso de transformación digital, deben integrarse a una estrategia de trabajo, dialogar con las capacidades institucionales disponibles y responder a criterios éticos, sociales y regulatorios.</p>
+</div>
+</section>
+
+<section class="card section" id="iot">
+<h2>3. Internet de las cosas: objetos conectados, datos y gestión inteligente</h2>
+<p>El Internet de las cosas, conocido como IoT por sus siglas en inglés, refiere a la conexión de objetos físicos a internet o a redes digitales, con capacidad para recopilar, enviar y recibir datos. Estos objetos pueden ser sensores, dispositivos domésticos, máquinas industriales, vehículos, sistemas de seguridad, equipamiento médico, dispositivos urbanos o herramientas de monitoreo ambiental.</p>
+<div class="data-highlight">
+<p>En este sentido, el IoT puede considerarse una tecnología clave dentro de la transformación digital porque convierte situaciones, objetos y procesos físicos en fuentes permanentes de datos. Esa información permite monitorear, automatizar, anticipar problemas y tomar decisiones con mayor precisión.</p>
+</div>
+<p>El IoT permite que distintos elementos del entorno generen información sobre su funcionamiento, ubicación, consumo, estado o condiciones de uso. Esa información puede ser procesada para mejorar decisiones, automatizar respuestas o detectar problemas antes de que se produzcan.</p>
+<p>Algunos ejemplos posibles son:</p>
+<ul>
+<li>Sensores que monitorean el consumo energético de un edificio.</li>
+<li>Dispositivos que controlan la temperatura o la humedad en procesos productivos.</li>
+<li>Sistemas de seguimiento logístico de mercaderías.</li>
+<li>Ciudades inteligentes que regulan iluminación, tránsito o recolección de residuos.</li>
+<li>Equipamiento médico conectado para seguimiento remoto de pacientes.</li>
+<li>Dispositivos domésticos inteligentes, como alarmas, asistentes o electrodomésticos conectados.</li>
+</ul>
+<p>El IoT muestra con claridad que la transformación digital no ocurre solamente en entornos virtuales. También modifica espacios físicos, infraestructuras, rutinas de trabajo y formas de interacción cotidiana.</p>
+</section>
+
+<section class="card section" id="modelos">
+<h2>4. Transformación digital y modelos de negocio</h2>
+<p>Uno de los aportes centrales de la bibliografía es la relación entre transformación digital, competitividad y modelos de negocio. Desde esta perspectiva, la transformación digital puede entenderse como un proceso estratégico mediante el cual las organizaciones incorporan tecnologías digitales para revisar sus operaciones, redefinir sus formas de producir valor y mejorar las experiencias que ofrecen a sus usuarios.</p>
+<p>Este proceso supone responder a los cambios del entorno, anticipar nuevas demandas, reorganizar procesos internos y tomar decisiones basadas en información relevante.</p>
+<p>Sus efectos pueden observarse en distintos planos:</p>
+<ul>
+<li><strong>Relación con los usuarios:</strong> las organizaciones pueden personalizar servicios, mejorar tiempos de respuesta y ampliar canales de comunicación.</li>
+<li><strong>Procesos internos:</strong> la automatización y el análisis de datos permiten reorganizar tareas, reducir errores y mejorar la eficiencia.</li>
+<li><strong>Nuevas formas de producción:</strong> las tecnologías digitales habilitan servicios basados en plataformas, sistemas de suscripción, comercio electrónico y modelos de atención remota.</li>
+<li><strong>Toma de decisiones:</strong> el uso de datos permite fundamentar decisiones estratégicas y anticipar escenarios.</li>
+</ul>
+<p>Sin embargo, estos cambios no están exentos de tensiones. La transformación digital puede producir desigualdades entre organizaciones con distintas capacidades tecnológicas, afectar condiciones laborales, generar dependencia de plataformas privadas o profundizar brechas de acceso.</p>
+</section>
+
+<section class="card section" id="planificacion">
+<h2>5. Cultura organizacional, planificación y nuevas dinámicas laborales</h2>
+<p>Paz y Ferrera (2025) destacan que la transformación digital requiere una cultura organizacional flexible. Esto significa que las instituciones deben estar dispuestas a revisar sus prácticas, aprender de los procesos implementados y adaptarse a cambios permanentes.</p>
+<p>Una planificación estratégica de la transformación digital puede incluir distintas etapas:</p>
+<ol>
+<li><strong>Reconocimiento de necesidades y problemas.</strong> Identificar qué procesos requieren mejoras y qué objetivos se busca alcanzar.</li>
+<li><strong>Revisión de capacidades disponibles.</strong> Analizar recursos tecnológicos, humanos, financieros y organizacionales.</li>
+<li><strong>Diseño de una estrategia.</strong> Definir prioridades, plazos, responsables y criterios de evaluación.</li>
+<li><strong>Implementación progresiva.</strong> Incorporar tecnologías de manera articulada con los procesos institucionales.</li>
+<li><strong>Formación y acompañamiento.</strong> Capacitar a los equipos y promover apropiaciones significativas.</li>
+<li><strong>Evaluación y mejora continua.</strong> Revisar resultados, dificultades y nuevas necesidades.</li>
+</ol>
+<p>La transformación digital, por lo tanto, no debe pensarse como un evento puntual, sino como un proceso continuo.</p>
+<p>La transformación digital también impacta en las formas de trabajo. El teletrabajo, las plataformas colaborativas, la automatización y la gestión remota de procesos han modificado los límites tradicionales entre espacio laboral, tiempo de trabajo y organización institucional.</p>
+<p>Estos cambios pueden generar oportunidades, como mayor flexibilidad, reducción de traslados, ampliación de modalidades de participación y nuevas formas de colaboración. Pero también plantean desafíos vinculados con la desconexión digital, la intensificación laboral, la desigualdad en el acceso a recursos tecnológicos y la protección de derechos laborales.</p>
+</section>
+
+<section class="card section" id="regulacion">
+<h2>6. El papel del Estado y la regulación</h2>
+<p>El avance de las tecnologías digitales también plantea desafíos para el Estado y para las políticas públicas. La transformación digital modifica formas de producción, trabajo, consumo y gestión, por lo que requiere marcos regulatorios capaces de acompañar estos cambios y proteger derechos.</p>
+<p>Entre los temas centrales aparecen la protección de datos personales, la seguridad de la información, la regulación del teletrabajo, los derechos de usuarios y consumidores, la inclusión digital, la transparencia algorítmica, la infraestructura tecnológica y las condiciones de competencia en los mercados digitales.</p>
+<p>En este sentido, la transformación digital puede generar beneficios para empresas, trabajadores, consumidores e instituciones públicas, pero esos beneficios no se distribuyen de manera automática. Su alcance depende de decisiones organizacionales, políticas públicas y criterios de regulación orientados al interés colectivo.</p>
+</section>
+
+<section class="card section" id="preentregas">
+<h2>7. Articulación con las preentregas</h2>
+<p>Esta clase también ofrece herramientas conceptuales para revisar las preentregas realizadas en el marco del curso. Los planes de transformación digital elaborados hasta aquí pueden ser leídos a la luz de las tecnologías habilitadoras: qué problema buscan abordar, qué datos requieren, qué procesos modifican, qué actores involucran y qué decisiones organizacionales suponen.</p>
+<p>Para avanzar en la lectura, les proponemos volver sobre las producciones presentadas y preguntarse: ¿qué tecnologías habilitadoras aparecen en los planes?, ¿qué lugar ocupan los datos?, ¿qué procesos organizacionales se buscan transformar?, ¿qué beneficios y tensiones podrían generarse? Estas preguntas permiten articular la bibliografía de la semana con las producciones elaboradas durante la cursada.</p>
+</section>
+
+<section class="card section" id="cierre">
+<h2>Conclusiones</h2>
+<p>La Unidad III propone comprender la transformación digital como un proceso complejo, que articula tecnologías, organizaciones, sujetos, regulaciones y modelos de desarrollo. Las tecnologías habilitadoras, como el Internet de las cosas, la inteligencia artificial o blockchain, deben analizarse en relación con los cambios que producen en las formas de gestión, trabajo, producción y participación social.</p>
+<p>El desafío es construir estrategias digitales sostenibles, inclusivas y orientadas a las necesidades de las personas. La incorporación de tecnología, por sí sola, no garantiza una transformación significativa. En este sentido, la transformación digital requiere capacidades técnicas, planificación, cultura organizacional, criterios éticos y marcos regulatorios adecuados.</p>
+<p>A partir de la lectura de Paz y Ferrera (2025), se invita a reflexionar sobre el presente y el futuro de la transformación digital, reconociendo tanto sus oportunidades como sus tensiones. Les proponemos pensar: <strong>¿cómo pueden las organizaciones aprovechar las tecnologías digitales sin perder de vista los derechos, las necesidades y las condiciones concretas de quienes participan en estos procesos?</strong></p>
+</section>
+
+<section class="card section bibliografia-lista" id="bibliografia">
+<h2>Bibliografía y recursos</h2>
+<div class="box white">
+<div class="box-title">Bibliografía obligatoria</div>
+<p>Paz, S. y Ferrera, A. (2025). <em>Transformación digital: presente y futuro</em>.</p>
+</div>
+<div class="box white">
+<div class="box-title">Bibliografía complementaria</div>
+<ul>
+<li>Macronline. <em>Utilización del Machine Learning en la industria 4.0</em>. https://www.macronline.cl/utilizacion-de-machine-learning-en-la-industria-4-0/</li>
+</ul>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+
+<script>
+const menuItems = document.querySelectorAll('.menu li');
+const sections = document.querySelectorAll('.section');
+
+function showSection(id, item){
+  sections.forEach(section => section.classList.remove('active'));
+  menuItems.forEach(menuItem => menuItem.classList.remove('active'));
+  const target = document.getElementById(id);
+  if(target){
+    target.classList.add('active');
+    item.classList.add('active');
+  }
+}
+
+menuItems.forEach(item => {
+  item.addEventListener('click', () => showSection(item.dataset.target, item));
+});
+
+if(menuItems.length){ showSection(menuItems[0].dataset.target, menuItems[0]); }
+</script>
+</body>
+</html>
